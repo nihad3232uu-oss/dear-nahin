@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Nahin✨ 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; 
+            background: #ffe4f2; font-family: 'Quicksand', sans-serif; overflow: hidden; 
+        }
+
+        /* Initial Heart Page (Overlay) */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #fff0f6 0%, #ffc1e3 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000;
+            transition: 0.8s ease-out;
+            cursor: pointer;
+        }
+        
+        .heart-box {
+            width: 100px; height: 100px; background-color: #ff4d6d; position: relative;
+            transform: rotate(-45deg); box-shadow: 0 10px 30px rgba(255, 77, 109, 0.5);
+            animation: pulse 1.5s infinite;
+        }
+        .heart-box:before, .heart-box:after { content: ""; width: 100px; height: 100px; background-color: #ff4d6d; border-radius: 50%; position: absolute; }
+        .heart-box:before { top: -50px; left: 0; }
+        .heart-box:after { left: 50px; top: 0; }
+        
+        @keyframes pulse { 0% { transform: rotate(-45deg) scale(1); } 50% { transform: rotate(-45deg) scale(1.1); } 100% { transform: rotate(-45deg) scale(1); } }
+
+        /* Main Container */
+        .container { 
+            text-align: center; background: rgba(255, 255, 255, 0.9); 
+            padding: 30px; border-radius: 40px; box-shadow: 0 25px 60px rgba(255, 77, 109, 0.25); 
+            width: 85%; max-width: 380px; z-index: 10; display: none; backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .media-box { width: 250px; height: 250px; margin: 0 auto 20px; border-radius: 25px; overflow: hidden; border: 4px solid #ffb2cc; }
+        img, video { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 28px; color: #d81b60; margin: 15px 0; }
+        
+        .buttons { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 15px; min-height: 150px; }
+        button { padding: 14px 30px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; font-size: 16px; }
+        #yesBtn { background: linear-gradient(45deg, #ff4d6d, #ff80ab); color: white; z-index: 11; }
+        #noBtn { background: #f0f0f0; color: #999; }
+
+        .special-link {
+            display: inline-block; margin-top: 15px; font-size: 15px; color: #ff4d6d;
+            text-decoration: none; cursor: pointer; font-weight: bold; border-bottom: 2px solid #ff4d6d;
+        }
+
+        /* Fingerprint Section */
+        .fp-page { display: none; text-align: center; }
+        .fp-img { width: 160px; cursor: pointer; animation: glow 2s infinite; transition: 0.2s; }
+        @keyframes glow { 0%, 100% { filter: drop-shadow(0 0 5px #ff4d6d); } 50% { filter: drop-shadow(0 0 20px #ff4d6d); } }
+
+        /* Final Page Styling */
+        .final-message-box { animation: slideUp 1.2s ease-out; }
+        .last-page-text { 
+            font-size: 15px; color: #ad1457; line-height: 1.6; 
+            margin-bottom: 10px; font-weight: 700; text-align: center;
+        }
+        .signature { 
+            font-family: 'Pacifico', cursive; font-size: 18px; color: #ff4d6d; 
+            margin-top: 10px; display: block;
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Aesthetic Petals Fall Animation */
+        .petal {
+            position: absolute; top: -10%;
+            user-select: none; pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 5;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .bg-heart { position: absolute; color: rgba(255, 105, 180, 0.2); animation: float 6s ease-in infinite; z-index: 1; pointer-events: none; }
+        @keyframes float { 0% { transform: translateY(100vh) scale(0); opacity: 1; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <div id="overlay" onclick="openHeart()">
+        <div class="heart-box"></div>
+        <div style="margin-top:80px; text-align: center;">
+            <div style="color:#ad1457; font-weight:bold; font-size: 20px;">A Special Gift for Nahin✨</div>
+            <div style="color:#d81b60; font-family: 'Pacifico', cursive; font-size: 17px; margin-top: 5px;">From Nihat</div>
+            <div style="color:#ff4d6d; font-size: 14px; margin-top: 15px; font-weight: bold; letter-spacing: 1px;">Tap to Unveil Your Surprise</div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+    <audio id="clickSound"><source src="click.mp3" type="audio/mpeg"></audio>
+
+    <div class="container" id="mainContainer">
+        
+        <div id="proposalContent">
+            <div class="media-box" id="mediaDisplay">
+                <video id="mainVideo" loop playsinline><source src="video_start.mp4" type="video/mp4"></video>
+            </div>
+            <h1>Will you be my Valentine, Nahin? 💖</h1>
+            <div class="buttons">
+                <button id="yesBtn" onclick="handleYes()">Yes</button>
+                <button id="noBtn" onclick="handleNo()">No</button>
+            </div>
+        </div>
+
+        <div id="fingerprintPage" class="fp-page">
+            <h1 style="font-size: 24px;">Security Check ✨</h1>
+            <img src="fingerprint.png" class="fp-img" onclick="showFinalMessage()">
+            <p style="color: #d81b60; font-weight: bold; margin-top: 20px;">Place your finger here to unlock your message...</p>
+        </div>
+
+        <div id="finalPage" class="fp-page">
+            <div class="final-message-box">
+                <img src="final_pic.jpg" style="width: 100%; border-radius: 20px; margin-bottom: 20px; border: 4px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.1);">
+                <div class="last-page-text">
+                    Kichu kotha bolar shahosh hoy na, abar na bole thakteo parchi na.🙁<br>
+                    Amar chotto ei moner shobtuku bhalolaga shudhu tomake ghirei.❤️<br><br>
+                    "Shob kothar ki ar bhasha hoy? Kichu kotha thak na hoy chokh-e chokh-e...<br>
+                    Shudhu etuku jeno—tumi amar kache khub-i bishesh kew.<br><br>
+                    <span style="font-size: 18px; color: #ff4d6d;">Happy Valentine's Day!💝</span>
+                </div>
+                <div class="signature">Take love from Nihat</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openHeart() {
+            document.getElementById('bgMusic').play();
+            document.getElementById('mainVideo').play();
+            document.getElementById('overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('overlay').style.display = 'none';
+                document.getElementById('mainContainer').style.display = 'block';
+            }, 800);
+        }
+
+        function createPetal() {
+            const petals = ['🌷', '🌹', '🌸'];
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            petal.innerHTML = petals[Math.floor(Math.random() * petals.length)];
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            petal.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            petal.style.opacity = Math.random() * 0.6 + 0.3;
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 8000);
+        }
+
+        function createBgHearts() {
+            const heart = document.createElement('div');
+            heart.classList.add('bg-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createBgHearts, 600);
+
+        let noCount = 0;
+        const noTexts = ["No", "Are you sure? 🥺", "Think again! 🙄", "Pllleeease? 🙏", "Don't do this! 💔"];
+
+        function handleNo() {
+            noCount++;
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const mediaDisplay = document.getElementById('mediaDisplay');
+            if (noCount < noTexts.length) noBtn.innerText = noTexts[noCount];
+            if (noCount === 1) mediaDisplay.innerHTML = `<video autoplay loop playsinline><source src="video2.mp4" type="video/mp4"></video>`;
+            else if (noCount === 2) mediaDisplay.innerHTML = `<video autoplay loop playsinline><source src="kiss.mp4" type="video/mp4"></video>`;
+            let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize + 22) + "px";
+            yesBtn.style.padding = (currentSize / 1.1) + "px " + (currentSize * 1.6) + "px";
+        }
+
+        function handleYes() {
+            const content = document.getElementById('proposalContent');
+            content.innerHTML = `
+                <h1>This is for you. 🤭 ❤️</h1>
+                <div class="media-box">
+                    <img src="kiss_pic.jpg"> 
+                </div>
+                <div class="special-link" onclick="goToFingerprint()">Click here for a Special Message ➔</div>
+            `;
+        }
+
+        function goToFingerprint() {
+            document.getElementById('proposalContent').style.display = 'none';
+            document.getElementById('fingerprintPage').style.display = 'block';
+        }
+
+        function showFinalMessage() {
+            document.getElementById('clickSound').play();
+            document.getElementById('fingerprintPage').style.display = 'none';
+            document.getElementById('finalPage').style.display = 'block';
+            setInterval(createPetal, 450); 
+            for (let i = 0; i < 60; i++) { setTimeout(createBgHearts, i * 80); }
+        }
+    </script>
+</body>
+</html>
